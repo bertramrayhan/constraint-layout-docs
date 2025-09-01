@@ -1,0 +1,68 @@
+Tentu, ini dia catatannya dalam format teks biasa (plain text) agar mudah disalin ke file `.txt`.
+
+```text
+Material 3 Typography - Style List Lengkap
+===========================================================
+
+Style Name             | Ukuran (default) | Font Weight (default) | Kegunaan Umum
+-----------------------|------------------|-----------------------|-------------------------------
+displayLarge           | ~57sp            | Regular (400)         | Judul sangat besar, splash screen
+displayMedium          | ~45sp            | Regular (400)         | Banner judul besar
+displaySmall           | ~36sp            | Regular (400)         | Judul halaman penting
+headlineLarge          | ~32sp            | Regular (400)         | Judul utama section
+headlineMedium         | ~28sp            | Regular (400)         | Sub-section penting
+headlineSmall          | ~24sp            | Regular (400)         | Subjudul biasa
+titleLarge             | ~22sp            | Regular (400)         | Judul aplikasi, header utama
+titleMedium            | ~16sp            | Medium (500)          | Judul AppBar, tombol besar
+titleSmall             | ~14sp            | Medium (500)          | Subtitle tombol, dialog kecil
+labelLarge             | ~14sp            | Medium (500)          | Label tombol, form
+labelMedium            | ~12sp            | Medium (500)          | Label kecil form
+labelSmall             | ~11sp            | Medium (500)          | Label super kecil, info mikro
+bodyLarge              | ~16sp            | Regular (400)         | Paragraf utama
+bodyMedium             | ~14sp            | Regular (400)         | Paragraf biasa
+bodySmall              | ~12sp            | Regular (400)         | Teks kecil, deskripsi ringan
+
+===========================================================
+
+Perbandingan dengan HTML Typography:
+------------------------------------
+HTML Tag     ->     Material 3 Equivalent
+----------------------------------------
+<h1>         ->     displayLarge
+<h2>         ->     displayMedium
+<h3>         ->     displaySmall
+<h4>         ->     headlineLarge
+<h5>         ->     headlineMedium
+<h6>         ->     headlineSmall
+<p>          ->     bodyLarge / bodyMedium
+<small>      ->     bodySmall
+<label>      ->     labelMedium / labelSmall
+
+===========================================================
+
+Contoh Penggunaan:
+------------------
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    style="@style/TextAppearance.Material3.TitleLarge"
+    android:text="SplitEase" />
+
+===========================================================
+
+Pro Tip:
+- Semua style di atas bisa dioverride di styles.xml untuk membuat gaya khas aplikasi.
+- Untuk mengubah fontWeight, gunakan `android:textStyle` (untuk "bold") atau `android:textFontWeight` (untuk nilai numerik, API 28+).
+
+Contoh Override dengan textFontWeight:
+---------------------------------------
+<style name="AppHeading.Bold" parent="TextAppearance.Material3.HeadlineLarge">
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:textColor">#212121</item>
+    <item name="android:textFontWeight">700</item> <!-- Bold -->
+</style>
+
+```
+
+---
+Apakah Anda ingin saya membuatkan contoh kode untuk mengaplikasikan beberapa gaya ini dalam satu layout XML? Atau mungkin Anda ingin melihat perbandingan visual antara `bodyLarge`, `bodyMedium`, dan `bodySmall`?

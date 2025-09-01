@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    KONSEP #1: POSISI RELATIF (Dasar-dasar ConstraintLayout)
+    Tujuan: Memahami cara "mengikat" atau "menjangkarkan" (constrain) satu elemen ke elemen lain.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/playground_background">
+
+    <!-- ================= BOX A: Titik Referensi ================= -->
+    <TextView
+        android:id="@+id/box_a"
+        style="@style/DemoBox"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@color/box_red"
+        android:text="A"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Penjelasan untuk atribut Box A:
+         app:layout_constraintTop_toTopOf="parent"
+         Penjelasan: "Ikat titik jangkar ATAS dari Box A ke titik jangkar ATAS dari parent."
+         Hasil: Box A akan menempel di bagian atas layar.
+
+         app:layout_constraintStart_toStartOf="parent"
+         Penjelasan: "Ikat titik jangkar KIRI (Start ) dari Box A ke titik jangkar KIRI (Start) dari parent."
+         Hasil: Box A akan menempel di sisi kiri layar.
+
+         android:layout_marginTop="16dp"
+         Penjelasan: Beri jarak (margin) 16dp dari jangkar atasnya.
+         Hasil: Box A tidak menempel persis, tapi sedikit turun ke bawah.
+
+         android:layout_marginStart="16dp"
+         Penjelasan: Beri jarak (margin) 16dp dari jangkar kirinya.
+         Hasil: Box A sedikit bergeser ke kanan.
+    -->
+
+
+    <!-- ================= BOX B: Terikat di Bawah Box A ================= -->
+    <TextView
+        android:id="@+id/box_b"
+        style="@style/DemoBox"
+        android:layout_marginTop="16dp"
+        android:background="@color/box_blue"
+        android:text="B"
+        app:layout_constraintStart_toStartOf="@id/box_a"
+        app:layout_constraintTop_toBottomOf="@id/box_a" />
+
+    <!-- Penjelasan untuk atribut Box B:
+         app:layout_constraintTop_toBottomOf="@id/box_a"
+         Penjelasan: "Ikat titik jangkar ATAS dari Box B ke titik jangkar BAWAH dari elemen dengan id 'box_a'."
+         Hasil: Box B akan diposisikan tepat di bawah Box A.
+
+         app:layout_constraintStart_toStartOf="@id/box_a"
+         Penjelasan: "Ikat titik jangkar KIRI (Start) dari Box B ke titik jangkar KIRI (Start) dari 'box_a'."
+         Hasil: Sisi kiri Box B akan sejajar sempurna dengan sisi kiri Box A.
+
+         android:layout_marginTop="16dp"
+         Penjelasan: Beri jarak 16dp dari jangkar atasnya (yaitu, dari bagian bawah Box A).
+    -->
+
+
+    <!-- ================= BOX C: Terikat di Kanan Box A ================= -->
+    <TextView
+        android:id="@+id/box_c"
+        style="@style/DemoBox"
+        android:layout_marginStart="16dp"
+        android:background="@color/box_green"
+        android:text="C"
+        app:layout_constraintStart_toEndOf="@id/box_a"
+        app:layout_constraintTop_toTopOf="@id/box_a" />
+
+    <!-- Penjelasan untuk atribut Box C:
+         app:layout_constraintStart_toEndOf="@id/box_a"
+         Penjelasan: "Ikat titik jangkar KIRI (Start) dari Box C ke titik jangkar KANAN (End) dari 'box_a'."
+         Hasil: Box C akan diposisikan tepat di sebelah kanan Box A.
+
+         app:layout_constraintTop_toTopOf="@id/box_a"
+         Penjelasan: "Ikat titik jangkar ATAS dari Box C ke titik jangkar ATAS dari 'box_a'."
+         Hasil: Bagian atas Box C akan sejajar sempurna dengan bagian atas Box A.
+
+         android:layout_marginStart="16dp"
+         Penjelasan: Beri jarak 16dp dari jangkar kirinya (yaitu, dari sisi kanan Box A).
+    -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

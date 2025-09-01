@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    KONSEP #3: CHAINS (Rantai)
+    Tujuan: Mengatur sekelompok elemen yang terhubung dalam satu baris (horizontal atau vertikal).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/playground_background">
+
+    <!-- ================= CHAIN 1: Style 'spread' ================= -->
+    <TextView
+        android:id="@+id/box_a1"
+        style="@style/DemoBox"
+        android:background="@color/box_red"
+        android:text="A"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/box_b1"
+        app:layout_constraintHorizontal_chainStyle="spread" />
+
+    <TextView
+        android:id="@+id/box_b1"
+        style="@style/DemoBox"
+        android:background="@color/box_blue"
+        android:text="B"
+        app:layout_constraintTop_toTopOf="@id/box_a1"
+        app:layout_constraintStart_toEndOf="@id/box_a1"
+        app:layout_constraintEnd_toStartOf="@id/box_c1"/>
+
+    <TextView
+        android:id="@+id/box_c1"
+        style="@style/DemoBox"
+        android:background="@color/box_green"
+        android:text="C"
+        app:layout_constraintTop_toTopOf="@id/box_a1"
+        app:layout_constraintStart_toEndOf="@id/box_b1"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Penjelasan untuk Chain 1:
+         Cara Membuat Chain: Hubungkan elemen secara dua arah (A->B dan B->A ).
+         Elemen pertama dalam rantai (head of the chain) mengontrol gaya rantai.
+         app:layout_constraintHorizontal_chainStyle="spread"
+         Penjelasan: 'spread' akan menyebarkan semua elemen di dalam chain secara merata, mirip 'space-around'.
+    -->
+
+
+    <!-- ================= CHAIN 2: Style 'packed' ================= -->
+    <TextView
+        android:id="@+id/box_a2"
+        style="@style/DemoBox"
+        android:background="@color/box_red"
+        android:text="A"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/box_a1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/box_b2"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintHorizontal_bias="0.5" />
+
+    <TextView
+        android:id="@+id/box_b2"
+        style="@style/DemoBox"
+        android:background="@color/box_blue"
+        android:text="B"
+        app:layout_constraintTop_toTopOf="@id/box_a2"
+        app:layout_constraintStart_toEndOf="@id/box_a2"
+        app:layout_constraintEnd_toStartOf="@id/box_c2"/>
+
+    <TextView
+        android:id="@+id/box_c2"
+        style="@style/DemoBox"
+        android:background="@color/box_green"
+        android:text="C"
+        app:layout_constraintTop_toTopOf="@id/box_a2"
+        app:layout_constraintStart_toEndOf="@id/box_b2"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Penjelasan untuk Chain 2:
+         app:layout_constraintHorizontal_chainStyle="packed"
+         Penjelasan: 'packed' akan "mengemas" semua elemen bersama-sama di tengah ruang yang tersedia.
+         Kamu bisa menggunakan 'bias' pada elemen pertama untuk menggeser seluruh grup.
+    -->
+
+    <TextView
+        android:id="@+id/box_a3"
+        style="@style/DemoBox"
+        android:background="@color/box_red"
+        android:text="A"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/box_a2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/box_b3"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintHorizontal_bias="0.5" />
+
+    <TextView
+        android:id="@+id/box_b3"
+        style="@style/DemoBox"
+        android:background="@color/box_blue"
+        android:text="B"
+        app:layout_constraintTop_toTopOf="@id/box_a3"
+        app:layout_constraintStart_toEndOf="@id/box_a3"
+        app:layout_constraintEnd_toStartOf="@id/box_c3"/>
+
+    <TextView
+        android:id="@+id/box_c3"
+        style="@style/DemoBox"
+        android:background="@color/box_green"
+        android:text="C"
+        app:layout_constraintTop_toTopOf="@id/box_b3"
+        app:layout_constraintStart_toEndOf="@id/box_b3"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

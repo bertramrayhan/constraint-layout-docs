@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Warna untuk Playground -->
+    <color name="box_blue">#42A5F5</color>
+    <color name="box_red">#EF5350</color>
+    <color name="box_green">#66BB6A</color>
+    <color name="box_grey">#BDBDBD</color>
+    <color name="playground_background">#ECEFF1</color>
+</resources>

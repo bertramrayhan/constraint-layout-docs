@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    KONSEP #2: CENTERING (Menengahkan) & BIAS (Pembobotan)
+    Tujuan: Memahami cara menempatkan elemen di tengah dan menggesernya secara proporsional.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/playground_background">
+
+    <!-- ================= BOX A: Tepat di Tengah Layar ================= -->
+    <TextView
+        android:id="@+id/box_a"
+        style="@style/DemoBox"
+        android:background="@color/box_red"
+        android:text="A"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Penjelasan untuk atribut Box A:
+         app:layout_constraintTop_toTopOf="parent" & app:layout_constraintBottom_toBottomOf="parent"
+         Penjelasan: Mengikat ATAS ke ATAS parent, dan BAWAH ke BAWAH parent.
+         Hasil: Box A ditarik dari atas dan bawah secara seimbang, membuatnya berada di tengah secara vertikal.
+
+         app:layout_constraintStart_toStartOf="parent" & app:layout_constraintEnd_toEndOf="parent"
+         Penjelasan: Mengikat KIRI ke KIRI parent, dan KANAN ke KANAN parent.
+         Hasil: Box A ditarik dari kiri dan kanan secara seimbang, membuatnya berada di tengah secara horizontal.
+    -->
+
+
+    <!-- ================= BOX B: Digeser dengan Bias ================= -->
+    <TextView
+        android:id="@+id/box_b"
+        style="@style/DemoBox"
+        android:background="@color/box_blue"
+        android:text="B"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.2"
+        app:layout_constraintVertical_bias="0.6"
+        />
+
+    <!-- Penjelasan untuk atribut Box B:
+         app:layout_constraintHorizontal_bias="0.2"
+         Penjelasan: 'Bias' adalah pembobotan posisi di antara dua jangkar. Nilainya dari 0.0 (paling kiri ) hingga 1.0 (paling kanan).
+         Nilai 0.2 berarti "posisikan elemen ini di 20% dari total jarak horizontal".
+         Hasil: Box B akan bergeser ke arah kiri dari pusat.
+
+         app:layout_constraintVertical_bias="0.8"
+         Penjelasan: Sama seperti bias horizontal, tapi untuk sumbu vertikal.
+         Hasil: Box B akan bergeser ke arah bawah dari pusat.
+    -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

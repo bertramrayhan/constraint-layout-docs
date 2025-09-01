@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    KONSEP #4: ALAT BANTU - GUIDELINE & BARRIER
+    Tujuan: Menggunakan garis bantu tak terlihat untuk menyelaraskan elemen.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/playground_background">
+
+    <!-- ================= GUIDELINE: Garis Bantu Statis ================= -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/vertical_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.35" />
+
+    <!-- Penjelasan untuk Guideline:
+         android:orientation="vertical"
+         Penjelasan: Menentukan bahwa ini adalah garis vertikal.
+
+         app:layout_constraintGuide_percent="0.25"
+         Penjelasan: Memposisikan garis ini di 25% dari lebar parent.
+    -->
+
+    <TextView
+        android:id="@+id/box_a"
+        style="@style/DemoBox"
+        android:background="@color/box_red"
+        android:text="A"
+        android:layout_margin="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/vertical_guideline" />
+
+    <!-- Penjelasan untuk Box A:
+         android:layout_width="0dp"
+         Penjelasan: Juga dikenal sebagai 'match_constraint'. Ini memberitahu elemen untuk
+         mengisi semua ruang yang tersedia antara jangkar kiri dan kanannya.
+         Hasil: Lebar Box A akan mengisi ruang antara sisi kiri layar dan Guideline.
+    -->
+
+
+    <!-- ================= BARRIER: Garis Bantu Dinamis ================= -->
+    <TextView
+        android:id="@+id/label_panjang"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Label Satu yang Panjang"
+        android:textSize="20sp"
+        android:layout_margin="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/box_a" />
+
+    <TextView
+        android:id="@+id/label_pendek"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Label Pendek"
+        android:textSize="20sp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/label_panjang" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="end"
+        app:constraint_referenced_ids="label_panjang,label_pendek" />
+
+    <!-- Penjelasan untuk Barrier:
+         app:barrierDirection="end"
+         Penjelasan: Menentukan bahwa barrier ini akan berada di sisi KANAN (End ) dari elemen referensinya.
+
+         app:constraint_referenced_ids="label_panjang,label_pendek"
+         Penjelasan: Memberitahu barrier untuk memantau elemen mana.
+         Hasil: Posisi barrier ini akan selalu berada di sebelah kanan dari label yang paling panjang.
+    -->
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tombol"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toEndOf="@id/barrier"
+        app:layout_constraintTop_toTopOf="@id/label_panjang"
+        app:layout_constraintBottom_toBottomOf="@id/label_pendek" />
+
+    <!-- Penjelasan untuk Tombol:
+         Tombol ini sekarang terikat pada barrier. Ini memastikan tombol tidak akan pernah
+         tumpang tindih dengan label, bahkan jika teks label berubah.
+    -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>
